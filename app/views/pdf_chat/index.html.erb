@@ -1,0 +1,390 @@
+<div class="max-w-5xl mx-auto py-10 space-y-10">
+
+<!-- TITLE -->
+
+<div class="text-center">
+  <h1 class="text-3xl font-bold text-gray-900">
+    Invoice AI Assistant
+  </h1>
+
+  <p class="mt-3 text-gray-600 max-w-3xl mx-auto">
+    Upload invoices and ask questions using text or voice.
+    The AI assistant analyzes the document and extracts key
+    financial information such as vendor, invoice number,
+    tax details, and payment amount.
+  </p>
+</div>
+
+
+<!-- HOW IT WORKS -->
+
+<div>
+  <h2 class="text-2xl font-semibold text-gray-800 mb-6 text-center">
+    How It Works
+  </h2>
+
+  <div class="grid md:grid-cols-4 gap-6 text-center">
+
+    <div class="bg-white p-5 rounded-lg shadow">
+      <h3 class="font-semibold">1️⃣ Upload Invoice</h3>
+      <p class="text-gray-600 text-sm mt-2">
+        Upload a PDF invoice or financial document.
+      </p>
+    </div>
+
+    <div class="bg-white p-5 rounded-lg shadow">
+      <h3 class="font-semibold">2️⃣ AI Reads Document</h3>
+      <p class="text-gray-600 text-sm mt-2">
+        The system processes the document and extracts
+        important financial data.
+      </p>
+    </div>
+
+    <div class="bg-white p-5 rounded-lg shadow">
+      <h3 class="font-semibold">3️⃣ Ask Question</h3>
+      <p class="text-gray-600 text-sm mt-2">
+        Ask questions using text or voice commands.
+      </p>
+    </div>
+
+    <div class="bg-white p-5 rounded-lg shadow">
+      <h3 class="font-semibold">4️⃣ AI Responds</h3>
+      <p class="text-gray-600 text-sm mt-2">
+        AI returns answers based on document context.
+      </p>
+    </div>
+
+  </div>
+</div>
+
+
+<!-- CURRENT CAPABILITIES -->
+
+<div>
+  <h2 class="text-2xl font-semibold mb-4">
+    Current Capabilities
+  </h2>
+
+  <ul class="space-y-2 text-gray-700">
+
+    <li>✔ Upload a PDF invoice and analyze its contents</li>
+
+    <li>✔ Ask natural language questions about the invoice</li>
+
+    <li>✔ Voice input support for hands-free interaction</li>
+
+    <li>✔ Extract key information such as vendor name, invoice number, amount, tax, and due date</li>
+
+    <li>✔ Generate AI answers using the document context</li>
+
+  </ul>
+
+  <p class="text-sm text-gray-500 mt-3">
+    Currently optimized for **single invoice processing** to ensure accurate
+    extraction and responses during the demo.
+  </p>
+</div>
+
+
+<!-- AI ASSISTANT -->
+
+<div class="max-w-xl mx-auto w-full bg-white shadow-lg rounded-lg p-8">
+
+  <h2 class="text-xl font-bold mb-6 text-center text-gray-800">
+    Try the AI Assistant
+  </h2>
+
+  <!-- ALERT AREA -->
+
+  <div id="alert_area" class="mb-4 text-red-600 font-medium"></div>
+
+  <!-- FORM -->
+
+  <%= form_with url: ask_path, method: :post, multipart: true, local: false, class: "space-y-4", id: "ai_form" do %>
+
+    <div>
+      <label class="block text-gray-700 mb-1 font-medium">
+        Upload PDF
+      </label>
+
+      <%= file_field_tag :pdf,
+        id: "pdf_input",
+         accept: "application/pdf",
+        class: "block w-full border border-gray-300 rounded-md p-2", required: true %>
+    </div>
+
+
+    <!-- SAMPLE QUESTIONS -->
+
+    <div class="text-sm text-gray-500">
+      Try asking:
+      <ul class="list-disc ml-5 mt-1">
+        <li>Give me summary of Invoice.</li>
+        <li>What is the purchase order number?</li>
+        <li>What is the customer name?</li>
+      </ul>
+    </div>
+
+
+    <div>
+      <label class="block text-gray-700 mb-1 font-medium">
+        Ask Question
+      </label>
+
+      <div class="flex gap-2">
+
+        <%= text_field_tag :question,
+          nil,
+          placeholder: "Type or speak your question...",
+          id: "question_input",
+          class: "block w-full border border-gray-300 rounded-md p-2" %>
+
+        <button type="button" id="start_btn" class="bg-gray-200 px-3 rounded-md">
+          🎤 Start
+        </button>
+
+        <button type="button" id="stop_btn" class="bg-red-200 px-3 rounded-md">
+          ⏹ Stop
+        </button>
+
+      </div>
+    </div>
+
+
+    <%= submit_tag "Ask AI",
+      class: "my-2 w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2 px-4 rounded-md",
+      data: { disable_with: "Thinking..." } %>
+
+  <% end %>
+
+
+  <!-- ANSWERS -->
+
+  <div id="answers" class="mt-6 space-y-4">
+
+    <% if @answer.present? %>
+
+      <div class="bg-gray-100 p-4 rounded-md shadow-inner">
+
+        <div class="text-sm text-gray-500 mb-2">
+          Question: <%= @question_text || params[:question] %>
+        </div>
+
+        <h2 class="text-lg font-semibold mb-2 text-gray-800">
+          Answer
+        </h2>
+
+        <div class="prose max-w-none text-gray-700">
+          <%= render_markdown(@answer.gsub('\\$', '$')) %>
+        </div>
+
+      </div>
+
+    <% end %>
+
+  </div>
+
+</div>
+
+
+<!-- DEMO PROOF / SCREENSHOTS -->
+
+<div>
+  <h2 class="text-2xl font-semibold mb-6 text-center">
+    Example Output
+  </h2>
+
+  <div class="grid md:grid-cols-2 gap-6">
+
+    <!-- Video -->
+    <!-- # <div class="h-80 w-full overflow-hidden rounded-lg shadow">
+    #   <video controls class="w-full h-full object-cover">
+    #     <source src="/outgoing-call-assistant.mp4" type="video/mp4">
+    #   </video>
+    # </div> -->
+
+    <div class="h-80 flex flex-col">
+      <a href="/invoice-image-2.png" target="_blank" class="flex-1 overflow-hidden rounded-lg shadow">
+        <img
+          src="/invoice-image-2.png"
+          alt="Outgoing Call Demo"
+          class="w-full h-full object-cover hover:scale-105 transition"
+        >
+      </a>
+
+      <p class="text-sm text-gray-500 mt-2 text-center">
+        Click image to view full demo screenshot
+      </p>
+    </div>
+
+    <!-- Image -->
+    <div class="h-80 flex flex-col">
+      <a href="/invoice-image.png" target="_blank" class="flex-1 overflow-hidden rounded-lg shadow">
+        <img
+          src="/invoice-image.png"
+          alt="Outgoing Call Demo"
+          class="w-full h-full object-cover hover:scale-105 transition"
+        >
+      </a>
+
+      <p class="text-sm text-gray-500 mt-2 text-center">
+        Click image to view full demo screenshot
+      </p>
+    </div>
+
+
+  </div>
+</div>
+
+
+<div class="mt-12 max-w-6xl mx-auto">
+    <!-- Section Title -->
+
+    <h2 class="text-2xl font-semibold text-center mb-8">
+      🔎 Behind the Scenes: How the AI Understands Your PDF
+    </h2>
+
+    <!-- Example Question -->
+
+    <div class="bg-blue-50 border border-blue-200 rounded-lg p-4 mb-10 text-center">
+      <p class="text-sm">
+        <strong>Example Question:</strong> What is the total due in this invoice?
+      </p>
+      <p class="text-sm mt-2">
+        <strong>AI Answer:</strong> The total due is <b>$610.00</b>.
+      </p>
+    </div>
+
+    <!-- Flow Cards -->
+
+    <div class="grid md:grid-cols-5 gap-6">
+
+    <!-- Step 1 -->
+    <div class="bg-white shadow rounded-lg p-5">
+    <h3 class="font-semibold mb-2">📄 1. Upload PDF</h3>
+    <p class="text-sm text-gray-500 mb-3">
+      The user uploads a document into the system.
+    </p>
+    <div class="bg-gray-100 text-xs p-2 rounded">
+      sample-invoice.pdf
+    </div>
+    </div>
+
+    <!-- Step 2 -->
+    <div class="bg-white shadow rounded-lg p-5">
+    <h3 class="font-semibold mb-2">📝 2. Extract Text</h3>
+    <p class="text-sm text-gray-500 mb-3">
+      The PDF is converted into raw text using <code>pdf-reader</code>.
+    </p>
+    <div class="bg-gray-100 text-xs p-2 rounded">
+      TOTAL DUE: $610.00
+    </div>
+    </div>
+
+    <!-- Step 3 -->
+    <div class="bg-white shadow rounded-lg p-5">
+    <h3 class="font-semibold mb-2">✂️ 3. Chunk Document</h3>
+    <p class="text-sm text-gray-500 mb-3">
+      The document text is split into smaller chunks for better AI search.
+    </p>
+    <div class="bg-gray-100 text-xs p-2 rounded">
+      Chunk 1: Invoice details <br>
+      Chunk 2: Line items <br>
+      Chunk 3: Payment summary
+    </div>
+    </div>
+
+    <!-- Step 4 -->
+    <div class="bg-white shadow rounded-lg p-5">
+    <h3 class="font-semibold mb-2">🧠 4. Create Embeddings</h3>
+    <p class="text-sm text-gray-500 mb-3">
+      Each chunk becomes a vector representation so AI can search meaning.
+    </p>
+    <div class="bg-gray-100 text-xs p-2 rounded">
+      [0.012, -0.31, 0.78, ...]
+    </div>
+    </div>
+
+    <!-- Step 5 -->
+    <div class="bg-white shadow rounded-lg p-5">
+    <h3 class="font-semibold mb-2">💬 5. AI Generates Answer</h3>
+    <p class="text-sm text-gray-500 mb-3">
+      The most relevant chunks are sent to the AI model to generate the final answer.
+    </p>
+    <div class="bg-green-100 text-xs p-2 rounded">
+      Total Due: <strong>$610.00</strong>
+    </div>
+    </div>
+    </div>
+
+    </div>
+
+<!-- Current Scope & Scalability -->
+
+<div>
+
+  <h2 class="text-2xl font-semibold mb-4">
+    Current Scope & Scalability
+  </h2>
+
+  <p class="space-y-3 text-gray-700 mb-4">
+    For the hackathon prototype, the system currently focuses on
+    processing a single invoice at a time to demonstrate accurate
+    document understanding and AI-powered question answering.
+  </p>
+
+  <p class="space-y-3text-gray-700 mb-4">
+    This ensures reliable extraction of key invoice details such as
+    vendor name, invoice number, tax amount, and payment due date
+    during the live demo.
+  </p>
+
+  <p class="space-y-3 text-gray-700">
+    In a production-ready version, the system can be extended to handle
+    multiple financial documents simultaneously by using
+    <strong>Retrieval Augmented Generation (RAG)</strong> and
+    <strong>vector databases</strong>. This would allow efficient
+    semantic search and AI reasoning across thousands of invoices
+    and financial records.
+  </p>
+
+</div>
+
+<!-- FUTURE SCOPE -->
+
+<div>
+  <h2 class="text-2xl font-semibold mb-4">
+    Future Scope
+  </h2>
+
+  <ul class="space-y-3 text-gray-700">
+
+    <li>
+      🚀 Multi-Invoice Processing
+      Analyze multiple financial documents at once.
+    </li>
+
+    <li>
+      📚 Retrieval Augmented Generation (RAG)
+      Retrieve relevant context from large document collections.
+    </li>
+
+    <li>
+      🧠 Vector Database Integration
+      Store document embeddings to enable fast semantic search.
+    </li>
+
+    <li>
+      📊 Automated Financial Insights
+      Generate reports like vendor spending trends.
+    </li>
+
+    <li>
+      🤖 End-to-End Finance Automation
+      Automatically create records and integrate with ERP systems.
+    </li>
+
+  </ul>
+</div>
+
+</div>

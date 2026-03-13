@@ -1,0 +1,275 @@
+<div class="max-w-5xl mx-auto py-10 space-y-12">
+
+<!-- TITLE -->
+
+<div class="text-center">
+  <h1 class="text-3xl font-bold text-gray-900">
+    Voice AI Support (Incoming Calls)
+  </h1>
+
+  <p class="mt-4 text-gray-600 max-w-3xl mx-auto">
+    This feature allows customers to call the AI assistant and ask
+    questions related to invoices, payments, and Corpay services.
+    The system understands the request and provides instant voice guidance.
+  </p>
+</div>
+
+
+<!-- HOW IT WORKS -->
+
+<div>
+  <h2 class="text-2xl font-semibold mb-6 text-center">
+    How It Works
+  </h2>
+
+  <div class="grid md:grid-cols-4 gap-6 text-center">
+
+    <div class="bg-white p-6 rounded-lg shadow">
+      <h3 class="font-semibold">1️⃣ Customer Calls</h3>
+      <p class="text-gray-600 text-sm mt-2">
+        The user dials the AI support phone number.
+      </p>
+    </div>
+
+    <div class="bg-white p-6 rounded-lg shadow">
+      <h3 class="font-semibold">2️⃣ Call Routed to AI</h3>
+      <p class="text-gray-600 text-sm mt-2">
+        The call is forwarded to the Voice AI system.
+      </p>
+    </div>
+
+    <div class="bg-white p-6 rounded-lg shadow">
+      <h3 class="font-semibold">3️⃣ AI Understands Query</h3>
+      <p class="text-gray-600 text-sm mt-2">
+        Speech is converted to text and processed by the AI assistant.
+      </p>
+    </div>
+
+    <div class="bg-white p-6 rounded-lg shadow">
+      <h3 class="font-semibold">4️⃣ AI Responds</h3>
+      <p class="text-gray-600 text-sm mt-2">
+        The AI generates a response and delivers it through voice.
+      </p>
+    </div>
+
+  </div>
+</div>
+
+
+<!-- CURRENT CAPABILITIES -->
+
+<div>
+  <h2 class="text-2xl font-semibold mb-4">
+    Current Capabilities
+  </h2>
+
+  <ul class="space-y-2 text-gray-700">
+
+    <li>✔ Receive incoming customer support calls</li>
+
+    <li>✔ AI-powered voice interaction</li>
+
+    <li>✔ Answer questions related to invoices and payments</li>
+
+    <li>✔ Provide guidance about Corpay Complete features</li>
+
+    <li>✔ Convert speech to text and generate AI responses</li>
+
+  </ul>
+
+</div>
+
+
+<!-- LIVE DEMO -->
+
+<div class="bg-white shadow-lg rounded-lg p-8">
+
+  <h2 class="text-xl font-bold mb-6 text-center text-gray-800">
+    Try the Demo
+  </h2>
+
+  <p class="text-gray-600 text-center mb-6">
+    Call the demo phone number to interact with the AI assistant.
+  </p>
+
+  <div class="text-center">
+
+    <div class="text-2xl font-semibold text-blue-600">
+      +1 (XXX) XXX-XXXX
+    </div>
+
+    <p class="text-gray-500 mt-2">
+      Dial this number to talk with the AI support assistant
+    </p>
+
+    <button
+      onclick="window.open('https://app.videosdk.live/agents/agents?page=1&perPage=20&editing=99b14fb5-c5b5-4076-bce7-56e10c4fc898','_blank')"
+      class="bg-indigo-600 text-white px-4 py-2 rounded-lg hover:bg-indigo-700 my-2"
+    >
+      Test Voice Agent
+    </button>
+
+    <!-- <button
+      onclick="openAgentModal()"
+      class="bg-indigo-600 text-white px-4 py-2 rounded-lg hover:bg-indigo-700 my-2"
+    >
+      Test Voice Agent
+    </button> -->
+  </div>
+
+</div>
+
+<%= render "pdf_chat/open_agent_modal" %>
+<!-- DEMO PROOF -->
+
+<div>
+
+  <h2 class="text-2xl font-semibold mb-6 text-center">
+    Demo Example
+  </h2>
+
+  <p class="text-gray-600 text-center mb-6">
+    Example screenshots and recordings of the incoming voice support system.
+  </p>
+
+  <div class="grid md:grid-cols-2 gap-6">
+
+    <!-- Voice SDK Demo in english -->
+    <div class="bg-white p-4 rounded-xl shadow text-center">
+      <video controls class="rounded-lg shadow w-full">
+        <source src="/video-sdk-demo-english.mp4" type="video/mp4">
+      </video>
+
+      <h3 class="mt-3 font-semibold text-gray-800">
+        Voice AI SDK Demo in English
+      </h3>
+
+      <p class="text-sm text-gray-500">
+        Demonstration of voice interaction using AI assistant.
+      </p>
+    </div>
+
+    <!-- Voice SDK Demo in hindi -->
+    <div class="bg-white p-4 rounded-xl shadow text-center">
+      <video controls class="rounded-lg shadow w-full">
+        <source src="/video-sdk-demo-hindi.mp4" type="video/mp4">
+      </video>
+
+      <h3 class="mt-3 font-semibold text-gray-800">
+        Voice AI SDK Demo in Hindi
+      </h3>
+
+      <p class="text-sm text-gray-500">
+        Demonstration of voice interaction using AI assistant.
+      </p>
+    </div>
+
+      <!-- Inbound Call Reference Video -->
+    <div class="bg-white p-4 rounded-xl shadow text-center">
+      <video controls class="rounded-lg shadow w-full">
+        <source src="/outgoing-call-assistant.mp4" type="video/mp4">
+      </video>
+
+      <h3 class="mt-3 font-semibold text-gray-800">
+        Inbound Call Setup Demo
+      </h3>
+
+      <p class="text-sm text-gray-500">
+        Reference video showing how inbound AI call handling works.
+      </p>
+    </div>
+
+    <!-- Outgoing Call Screenshot -->
+    <div class="bg-white p-4 rounded-xl shadow text-center">
+      <a href="/outgoing-call-assistant-image.png" target="_blank">
+        <img src="/outgoing-call-assistant-image.png"
+            class="rounded-lg shadow hover:shadow-xl transition cursor-pointer"
+            alt="Outgoing Call Demo">
+      </a>
+
+      <h3 class="mt-3 font-semibold text-gray-800">
+        Integration Sdk available for quick testing and iteration
+      </h3>
+
+      <p class="text-sm text-gray-500">
+        Click image to view full demo screenshot.
+      </p>
+    </div>
+
+  </div>
+
+</div>
+
+
+<!-- CURRENT SCOPE -->
+
+<div>
+
+  <h2 class="text-2xl font-semibold mb-4">
+    Current Scope
+  </h2>
+
+  <p class="text-gray-700">
+    The current prototype demonstrates how AI can handle incoming
+    customer support calls and provide automated responses related
+    to financial services.
+  </p>
+
+  <p class="text-gray-700 mt-3">
+    This implementation focuses on basic voice interactions
+    and information retrieval during the hackathon demo.
+  </p>
+
+</div>
+
+
+<!-- FUTURE SCOPE -->
+
+<div>
+
+  <h2 class="text-2xl font-semibold mb-4">
+    Future Scope
+  </h2>
+
+  <ul class="space-y-3 text-gray-700">
+
+    <li>
+      🤖 Advanced AI Conversations
+      Enable multi-step conversations with contextual understanding.
+    </li>
+
+    <li>
+      📚 Knowledge Base Integration
+      Connect with internal documentation for better support answers.
+    </li>
+
+    <li>
+      🧠 RAG & Vector Database
+      Retrieve information from financial documents and records.
+    </li>
+
+    <li>
+      📊 Call Analytics
+      Analyze call patterns and customer queries.
+    </li>
+
+    <li>
+      🔗 CRM / ERP Integration
+      Integrate voice support directly with enterprise systems.
+    </li>
+
+  </ul>
+
+</div>
+
+</div>
+
+<script>
+  function openAgentModal() {
+    document.getElementById("agentModal").classList.remove("hidden");
+  }
+
+  function closeAgentModal() {
+    document.getElementById("agentModal").classList.add("hidden");
+  }
+</script>

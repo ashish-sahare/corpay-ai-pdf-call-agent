@@ -1,0 +1,13 @@
+<%= turbo_stream.prepend "answers" do %>
+  <div class="bg-gray-100 p-4 rounded-md shadow-inner">
+    <div class="text-sm text-gray-500 mb-2">Question: <%= @question_text %></div>
+    <h2 class="text-lg font-semibold mb-2 text-gray-800">Answer</h2>
+    <div class="prose max-w-none text-gray-700"><%= render_markdown(@answer.gsub('\\$', '$')) %></div>
+  </div>
+<% end %>
+
+<%= turbo_stream.update "question_input" do %>
+  <%= text_field_tag :question, @question_text, id: "question_input",
+        class: "block w-full border border-gray-300 rounded-md p-2",
+        placeholder: "Type or speak your question..." %>
+<% end %>
