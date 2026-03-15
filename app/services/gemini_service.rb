@@ -13,7 +13,15 @@ class GeminiService
   def initialize(pdf_path)
     text = load_pdf(pdf_path)
     @chunks = chunk_text(text)
-    @chunk_embeddings = @chunks.map { |chunk| get_embedding(chunk) }
+
+    @chunk_embeddings = @chunks.map do |chunk|
+      begin
+        get_embedding(chunk)
+      rescue => e
+        Rails.logger.error("Embedding generation failed: #{e.message}")
+        nil
+      end
+    end.compact
   end
 
   # =====================
@@ -65,7 +73,21 @@ class GeminiService
     )
 
     json = JSON.parse(response.body)
-    json["embedding"]["values"]
+
+    Rails.logger.info("Gemini Embedding Response: #{json}")
+
+    if json["embedding"] && json["embedding"]["values"]
+      json["embedding"]["values"]
+    else
+      Rails.logger.error("Embedding API error: #{json}")
+      raise "Embedding generation failed"
+    end
+
+  rescue => e
+    Rails.logger.error("Embedding Error: #{e.message}")
+
+    # fallback vector (prevents crash)
+    Array.new(768, 0.0)
   end
 
   # =====================
@@ -83,13 +105,18 @@ class GeminiService
   # =====================
   def retrieve_chunks(question, top_k = 3)
     q_embedding = get_embedding(question)
+    return [] if q_embedding.nil?
 
     scores = @chunk_embeddings.each_with_index.map do |emb, i|
+      next if emb.nil?
+
       score = cosine_similarity(q_embedding, emb)
       [@chunks[i], score]
-    end
+    end.compact
 
-    scores.sort_by { |_, score| -score }.first(top_k).map(&:first)
+    scores.sort_by { |_, score| -score }
+          .first(top_k)
+          .map(&:first)
   end
 
   # =====================
@@ -107,14 +134,6 @@ class GeminiService
       - Do NOT invent information.
       - If the answer is not present in the context, reply with:
         "I don't know based on the provided document."
-
-      Response Formatting Rules:
-      1. Always return the answer in clean Markdown.
-      2. Start with a short summary (1–2 sentences).
-      3. If multiple items exist, present them as bullet points.
-      4. If structured or comparable data exists, present it in a Markdown table.
-      5. Keep answers concise and easy to read.
-      6. Use headings when helpful.
 
       Context:
       #{context}
@@ -142,8 +161,17 @@ class GeminiService
       body.to_json,
       "Content-Type" => "application/json"
     )
+
     json = JSON.parse(response.body)
-    p "Response from Gemini: #{json}"
-    json.dig("candidates", 0, "content", "parts", 0, "text") || "No response from Gemini"
+
+    Rails.logger.info("Gemini Chat Response: #{json}")
+
+    json.dig("candidates", 0, "content", "parts", 0, "text") ||
+      "⚠️ AI service temporarily unavailable."
+
+  rescue => e
+    Rails.logger.error("Gemini Chat Error: #{e.message}")
+
+    "⚠️ AI service temporarily unavailable. Please try again later."
   end
 end
